@@ -1,0 +1,15 @@
+network: testnet                  # Version 0.1 supports testnet only, mainnet is refused.
+
+market:
+  coin: BTC                       # Use 'xyz:BRENTOIL' style names for HIP-3 markets later.
+
+credentials:                      # Names of environment variables, never the values.
+  account_address_env: TESTNET_ACCOUNT_ADDRESS
+  api_private_key_env: TESTNET_API_PRIVATE_KEY
+
+execution:
+  max_duration_s: 120             # Deadline for the whole execution.
+  reprice_interval_s: 20          # Minimum pause between two reposts.
+  max_chase_bps: 3.0              # If the market runs further than this from the arrival mid, take now.
+  ioc_slippage_bps: 5.0           # IOC limit price = opposite best price +/- this.
+  max_order_usd: 100              # Safety cap per request.
